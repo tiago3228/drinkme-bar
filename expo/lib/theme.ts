@@ -10,39 +10,43 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 // One device pixel: the width of every separator line (`border-hairline`, `h-hairline` in classes).
 export const hairline = StyleSheet.hairlineWidth;
 
+// The app's idea: the course read as the printed menu of a bar. Type: Barlow Condensed (display), Manrope (text);
+// motion verb: to pour (settles, no bounce).
+export const fonts = { display: "BarlowCondensed_700Bold", displayMedium: "BarlowCondensed_600SemiBold", text: "Manrope_500Medium", textBold: "Manrope_700Bold" } as const;
+
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    background: "#111214",
+    foreground: "#e9e4da",
+    card: "#1c1e21",
+    cardForeground: "#e9e4da",
+    primary: "#d18a42",
+    primaryForeground: "#111214",
+    secondary: "#242629",
+    secondaryForeground: "#e9e4da",
+    muted: "#242629",
+    mutedForeground: "#a3a59e",
+    destructive: "#ff6b5e",
+    destructiveForeground: "#111214",
+    border: "#2c2d2e",
+    input: "#242629",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#111214",
+    foreground: "#e9e4da",
+    card: "#1c1e21",
+    cardForeground: "#e9e4da",
+    primary: "#d18a42",
+    primaryForeground: "#111214",
+    secondary: "#242629",
+    secondaryForeground: "#e9e4da",
+    muted: "#242629",
+    mutedForeground: "#a3a59e",
+    destructive: "#ff6b5e",
+    destructiveForeground: "#111214",
+    border: "#2c2d2e",
+    input: "#242629",
   },
 } as const;
 

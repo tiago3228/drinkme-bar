@@ -41,3 +41,4 @@ use the editor.
 - Keep reusable public layout and content-driven views in components, with all visual tokens in the global stylesheet, so administrators can update content without code edits.
 - Allow public reads of site_settings only for the `home` key; other settings require an administrator to prevent accidental disclosure of future internal configuration.
 - Keep the publishable backend connection values committed for every build mode (`.env.production` and `.env.development`, force-added), because a development-mode build from the repository otherwise ships without them and renders a blank page.
+- Keep the phone app in `expo/` and let it reach data only through zod-declared operations under `src/routes/api/public/` called via the generated `expo/lib/api.gen.ts`, so site and app share one backend and installed builds keep a stable contract.

@@ -19,6 +19,8 @@ import { Route as TreinamentoRouteImport } from './routes/treinamento'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAlunoRouteImport } from './routes/_authenticated/aluno'
 import { Route as ApiAmbientAudioRouteImport } from './routes/api.ambient-audio'
+import { Route as ApiPublicCourseRouteImport } from './routes/api/public/course'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +71,16 @@ const ApiAmbientAudioRoute = ApiAmbientAudioRouteImport.update({
   path: '/api/ambient-audio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCourseRoute = ApiPublicCourseRouteImport.update({
+  id: '/api/public/course',
+  path: '/api/public/course',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +92,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
+  '/api/public/course': typeof ApiPublicCourseRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,6 +105,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
+  '/api/public/course': typeof ApiPublicCourseRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,6 +120,8 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
+  '/api/public/course': typeof ApiPublicCourseRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,6 +135,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aluno'
     | '/api/ambient-audio'
+    | '/api/public/course'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,6 +148,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aluno'
     | '/api/ambient-audio'
+    | '/api/public/course'
+    | '/api/public/version'
   id:
     | '__root__'
     | '/'
@@ -140,6 +162,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/aluno'
     | '/api/ambient-audio'
+    | '/api/public/course'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -151,6 +175,8 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   TreinamentoRoute: typeof TreinamentoRoute
   ApiAmbientAudioRoute: typeof ApiAmbientAudioRoute
+  ApiPublicCourseRoute: typeof ApiPublicCourseRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -225,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAmbientAudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/course': {
+      id: '/api/public/course'
+      path: '/api/public/course'
+      fullPath: '/api/public/course'
+      preLoaderRoute: typeof ApiPublicCourseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -250,6 +290,8 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   TreinamentoRoute: TreinamentoRoute,
   ApiAmbientAudioRoute: ApiAmbientAudioRoute,
+  ApiPublicCourseRoute: ApiPublicCourseRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
