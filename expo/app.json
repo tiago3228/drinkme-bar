@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Drinkme Bar",
+    "slug": "p1dc7e1d80be04f9fb3bd31914165a57f",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p1dc7e1d80be04f9fb3bd31914165a57f",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.drinkmebar.xkn6cc"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.drinkmebar.xkn6cc"
+    }
+  }
+}
