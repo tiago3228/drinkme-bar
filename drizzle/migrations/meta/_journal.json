@@ -64,6 +64,13 @@
       "when": 1794837649687,
       "tag": "0008_scope_community_to_members",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797602544752,
+      "tag": "0009_community_reports_and_blocks",
+      "breakpoints": true
     }
   ]
 }
