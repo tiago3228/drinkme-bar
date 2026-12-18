@@ -40,3 +40,4 @@ use the editor.
 - Render the ambient audio controls inside ClientOnly to prevent a server-rendered player remaining beside the hydrated player when music query data differs.
 - Keep reusable public layout and content-driven views in components, with all visual tokens in the global stylesheet, so administrators can update content without code edits.
 - Allow public reads of site_settings only for the `home` key; other settings require an administrator to prevent accidental disclosure of future internal configuration.
+- Keep the publishable backend connection values committed for every build mode (`.env.production` and `.env.development`, force-added), because a development-mode build from the repository otherwise ships without them and renders a blank page.
