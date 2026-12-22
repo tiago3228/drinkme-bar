@@ -19,23 +19,7 @@ import { mediaUrl, saveProfile, saveProgress, lessonVideoUrl } from "./platform.
 import { Workspace } from "./workspace";
 import { useAmbientMusic } from "./ambient-music.context";
 import { CommunityPage } from "./community-page";
-
-function embedUrl(url: string) {
-  try {
-    const u = new URL(url);
-    if (["www.youtube.com", "youtube.com"].includes(u.hostname)) {
-      const id = u.searchParams.get("v");
-      if (id && /^[\w-]{11}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}`;
-    }
-    if (u.hostname === "youtu.be" && /^[\w-]{11}$/.test(u.pathname.slice(1)))
-      return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}`;
-    if (["vimeo.com", "www.vimeo.com"].includes(u.hostname) && /^\/\d+$/.test(u.pathname))
-      return `https://player.vimeo.com/video${u.pathname}`;
-  } catch {
-    return "";
-  }
-  return "";
-}
+import { embedUrl } from "./lesson-video";
 
 function courseCoverUrl(value: unknown) {
   if (typeof value !== "string") return "";

@@ -20,7 +20,14 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAlunoRouteImport } from './routes/_authenticated/aluno'
 import { Route as ApiAmbientAudioRouteImport } from './routes/api.ambient-audio'
 import { Route as ApiPublicCourseRouteImport } from './routes/api/public/course'
+import { Route as ApiPublicGalleryRouteImport } from './routes/api/public/gallery'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicTrainingRouteImport } from './routes/api/public/training'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicLessonsIdProgressRouteImport } from './routes/api/public/lessons.$id.progress'
+import { Route as ApiPublicLessonsIdVideoRouteImport } from './routes/api/public/lessons.$id.video'
+import { Route as ApiPublicResourcesIdLinkRouteImport } from './routes/api/public/resources.$id.link'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,11 +83,48 @@ const ApiPublicCourseRoute = ApiPublicCourseRouteImport.update({
   path: '/api/public/course',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGalleryRoute = ApiPublicGalleryRouteImport.update({
+  id: '/api/public/gallery',
+  path: '/api/public/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTrainingRoute = ApiPublicTrainingRouteImport.update({
+  id: '/api/public/training',
+  path: '/api/public/training',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLessonsIdProgressRoute =
+  ApiPublicLessonsIdProgressRouteImport.update({
+    id: '/api/public/lessons/$id/progress',
+    path: '/api/public/lessons/$id/progress',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicLessonsIdVideoRoute = ApiPublicLessonsIdVideoRouteImport.update({
+  id: '/api/public/lessons/$id/video',
+  path: '/api/public/lessons/$id/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicResourcesIdLinkRoute =
+  ApiPublicResourcesIdLinkRouteImport.update({
+    id: '/api/public/resources/$id/link',
+    path: '/api/public/resources/$id/link',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -93,7 +137,14 @@ export interface FileRoutesByFullPath {
   '/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
   '/api/public/course': typeof ApiPublicCourseRoute
+  '/api/public/gallery': typeof ApiPublicGalleryRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/training': typeof ApiPublicTrainingRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/lessons/$id/progress': typeof ApiPublicLessonsIdProgressRoute
+  '/api/public/lessons/$id/video': typeof ApiPublicLessonsIdVideoRoute
+  '/api/public/resources/$id/link': typeof ApiPublicResourcesIdLinkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -106,7 +157,14 @@ export interface FileRoutesByTo {
   '/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
   '/api/public/course': typeof ApiPublicCourseRoute
+  '/api/public/gallery': typeof ApiPublicGalleryRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/training': typeof ApiPublicTrainingRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/lessons/$id/progress': typeof ApiPublicLessonsIdProgressRoute
+  '/api/public/lessons/$id/video': typeof ApiPublicLessonsIdVideoRoute
+  '/api/public/resources/$id/link': typeof ApiPublicResourcesIdLinkRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,7 +179,14 @@ export interface FileRoutesById {
   '/_authenticated/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
   '/api/public/course': typeof ApiPublicCourseRoute
+  '/api/public/gallery': typeof ApiPublicGalleryRoute
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/training': typeof ApiPublicTrainingRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/lessons/$id/progress': typeof ApiPublicLessonsIdProgressRoute
+  '/api/public/lessons/$id/video': typeof ApiPublicLessonsIdVideoRoute
+  '/api/public/resources/$id/link': typeof ApiPublicResourcesIdLinkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,7 +201,14 @@ export interface FileRouteTypes {
     | '/aluno'
     | '/api/ambient-audio'
     | '/api/public/course'
+    | '/api/public/gallery'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/training'
     | '/api/public/version'
+    | '/api/public/lessons/$id/progress'
+    | '/api/public/lessons/$id/video'
+    | '/api/public/resources/$id/link'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -149,7 +221,14 @@ export interface FileRouteTypes {
     | '/aluno'
     | '/api/ambient-audio'
     | '/api/public/course'
+    | '/api/public/gallery'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/training'
     | '/api/public/version'
+    | '/api/public/lessons/$id/progress'
+    | '/api/public/lessons/$id/video'
+    | '/api/public/resources/$id/link'
   id:
     | '__root__'
     | '/'
@@ -163,7 +242,14 @@ export interface FileRouteTypes {
     | '/_authenticated/aluno'
     | '/api/ambient-audio'
     | '/api/public/course'
+    | '/api/public/gallery'
+    | '/api/public/links'
+    | '/api/public/me'
+    | '/api/public/training'
     | '/api/public/version'
+    | '/api/public/lessons/$id/progress'
+    | '/api/public/lessons/$id/video'
+    | '/api/public/resources/$id/link'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -176,7 +262,14 @@ export interface RootRouteChildren {
   TreinamentoRoute: typeof TreinamentoRoute
   ApiAmbientAudioRoute: typeof ApiAmbientAudioRoute
   ApiPublicCourseRoute: typeof ApiPublicCourseRoute
+  ApiPublicGalleryRoute: typeof ApiPublicGalleryRoute
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicTrainingRoute: typeof ApiPublicTrainingRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicLessonsIdProgressRoute: typeof ApiPublicLessonsIdProgressRoute
+  ApiPublicLessonsIdVideoRoute: typeof ApiPublicLessonsIdVideoRoute
+  ApiPublicResourcesIdLinkRoute: typeof ApiPublicResourcesIdLinkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -258,11 +351,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCourseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/gallery': {
+      id: '/api/public/gallery'
+      path: '/api/public/gallery'
+      fullPath: '/api/public/gallery'
+      preLoaderRoute: typeof ApiPublicGalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/training': {
+      id: '/api/public/training'
+      path: '/api/public/training'
+      fullPath: '/api/public/training'
+      preLoaderRoute: typeof ApiPublicTrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/lessons/$id/progress': {
+      id: '/api/public/lessons/$id/progress'
+      path: '/api/public/lessons/$id/progress'
+      fullPath: '/api/public/lessons/$id/progress'
+      preLoaderRoute: typeof ApiPublicLessonsIdProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/lessons/$id/video': {
+      id: '/api/public/lessons/$id/video'
+      path: '/api/public/lessons/$id/video'
+      fullPath: '/api/public/lessons/$id/video'
+      preLoaderRoute: typeof ApiPublicLessonsIdVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/resources/$id/link': {
+      id: '/api/public/resources/$id/link'
+      path: '/api/public/resources/$id/link'
+      fullPath: '/api/public/resources/$id/link'
+      preLoaderRoute: typeof ApiPublicResourcesIdLinkRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -291,7 +433,14 @@ const rootRouteChildren: RootRouteChildren = {
   TreinamentoRoute: TreinamentoRoute,
   ApiAmbientAudioRoute: ApiAmbientAudioRoute,
   ApiPublicCourseRoute: ApiPublicCourseRoute,
+  ApiPublicGalleryRoute: ApiPublicGalleryRoute,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicTrainingRoute: ApiPublicTrainingRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicLessonsIdProgressRoute: ApiPublicLessonsIdProgressRoute,
+  ApiPublicLessonsIdVideoRoute: ApiPublicLessonsIdVideoRoute,
+  ApiPublicResourcesIdLinkRoute: ApiPublicResourcesIdLinkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

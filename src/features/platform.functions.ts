@@ -14,6 +14,7 @@ import {
   SECOND_BUILTIN_AMBIENT_TRACK_URL,
   type AmbientMusicData,
 } from "@/features/ambient-music.shared";
+import { loadPublicGallery } from "@/features/gallery.server";
 
 export const publicContent = createServerFn({ method: "GET" }).handler(async () => {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -123,36 +124,7 @@ export const publicContent = createServerFn({ method: "GET" }).handler(async () 
       if (url) images[field] = url;
     }
   }
-  const gallerySettings = parseGallerySettings(home?.["gallery_items"]);
-  let gallery: PublicGalleryItem[] = [];
-  if (gallerySettings.length) {
-    const ids = gallerySettings.map((item) => item.resource_id);
-    const { data: galleryResources, error } = await client
-      .from("resources")
-      .select("id,path,mime_type,is_public")
-      .in("id", ids)
-      .eq("is_public", true)
-      .eq("category", "Galeria pública");
-    if (error) throw new Error("Não foi possível carregar as fotos da Galeria.");
-    const resourceMap = new Map(
-      (galleryResources ?? []).map((resource) => [resource.id, resource]),
-    );
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    gallery = (
-      await Promise.all(
-        gallerySettings.map(async (item) => {
-          const resource = resourceMap.get(item.resource_id);
-          const imageUrl = await signPublicImage(resource ?? null, async (path, expiresIn) => {
-            const signed = await supabaseAdmin.storage
-              .from("course-media")
-              .createSignedUrl(path, expiresIn);
-            return signed.data?.signedUrl;
-          });
-          return imageUrl ? { ...item, imageUrl } : null;
-        }),
-      )
-    ).filter((item): item is PublicGalleryItem => item !== null);
-  }
+  const gallery = await loadPublicGallery(client, home?.["gallery_items"]);
   return {
     courses: courses.data ?? [],
     modules: modules.data ?? [],
