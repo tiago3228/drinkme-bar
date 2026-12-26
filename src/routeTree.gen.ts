@@ -19,15 +19,27 @@ import { Route as TreinamentoRouteImport } from './routes/treinamento'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAlunoRouteImport } from './routes/_authenticated/aluno'
 import { Route as ApiAmbientAudioRouteImport } from './routes/api.ambient-audio'
+import { Route as ApiPublicCommunityRouteImport } from './routes/api/public/community'
 import { Route as ApiPublicCourseRouteImport } from './routes/api/public/course'
 import { Route as ApiPublicGalleryRouteImport } from './routes/api/public/gallery'
 import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicTrainingRouteImport } from './routes/api/public/training'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicAdminEnrollmentsRouteImport } from './routes/api/public/admin.enrollments'
+import { Route as ApiPublicAdminOverviewRouteImport } from './routes/api/public/admin.overview'
+import { Route as ApiPublicCommunityBlocksRouteImport } from './routes/api/public/community.blocks'
+import { Route as ApiPublicCommunityReportsRouteImport } from './routes/api/public/community.reports'
+import { Route as ApiPublicAdminCoursesIdRouteImport } from './routes/api/public/admin.courses.$id'
+import { Route as ApiPublicAdminLessonsIdRouteImport } from './routes/api/public/admin.lessons.$id'
+import { Route as ApiPublicAdminReportsIdRouteImport } from './routes/api/public/admin.reports.$id'
+import { Route as ApiPublicCommunityBlocksUserIdRouteImport } from './routes/api/public/community.blocks.$userId'
+import { Route as ApiPublicCommunityCommentsIdRouteImport } from './routes/api/public/community.comments.$id'
+import { Route as ApiPublicCommunityPostsIdRouteImport } from './routes/api/public/community.posts.$id'
 import { Route as ApiPublicLessonsIdProgressRouteImport } from './routes/api/public/lessons.$id.progress'
 import { Route as ApiPublicLessonsIdVideoRouteImport } from './routes/api/public/lessons.$id.video'
 import { Route as ApiPublicResourcesIdLinkRouteImport } from './routes/api/public/resources.$id.link'
+import { Route as ApiPublicCommunityPostsIdCommentsRouteImport } from './routes/api/public/community.posts.$id.comments'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -78,6 +90,11 @@ const ApiAmbientAudioRoute = ApiAmbientAudioRouteImport.update({
   path: '/api/ambient-audio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCommunityRoute = ApiPublicCommunityRouteImport.update({
+  id: '/api/public/community',
+  path: '/api/public/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCourseRoute = ApiPublicCourseRouteImport.update({
   id: '/api/public/course',
   path: '/api/public/course',
@@ -108,6 +125,62 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAdminEnrollmentsRoute =
+  ApiPublicAdminEnrollmentsRouteImport.update({
+    id: '/api/public/admin/enrollments',
+    path: '/api/public/admin/enrollments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAdminOverviewRoute = ApiPublicAdminOverviewRouteImport.update({
+  id: '/api/public/admin/overview',
+  path: '/api/public/admin/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCommunityBlocksRoute =
+  ApiPublicCommunityBlocksRouteImport.update({
+    id: '/blocks',
+    path: '/blocks',
+    getParentRoute: () => ApiPublicCommunityRoute,
+  } as any)
+const ApiPublicCommunityReportsRoute =
+  ApiPublicCommunityReportsRouteImport.update({
+    id: '/reports',
+    path: '/reports',
+    getParentRoute: () => ApiPublicCommunityRoute,
+  } as any)
+const ApiPublicAdminCoursesIdRoute = ApiPublicAdminCoursesIdRouteImport.update({
+  id: '/api/public/admin/courses/$id',
+  path: '/api/public/admin/courses/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminLessonsIdRoute = ApiPublicAdminLessonsIdRouteImport.update({
+  id: '/api/public/admin/lessons/$id',
+  path: '/api/public/admin/lessons/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAdminReportsIdRoute = ApiPublicAdminReportsIdRouteImport.update({
+  id: '/api/public/admin/reports/$id',
+  path: '/api/public/admin/reports/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCommunityBlocksUserIdRoute =
+  ApiPublicCommunityBlocksUserIdRouteImport.update({
+    id: '/$userId',
+    path: '/$userId',
+    getParentRoute: () => ApiPublicCommunityBlocksRoute,
+  } as any)
+const ApiPublicCommunityCommentsIdRoute =
+  ApiPublicCommunityCommentsIdRouteImport.update({
+    id: '/comments/$id',
+    path: '/comments/$id',
+    getParentRoute: () => ApiPublicCommunityRoute,
+  } as any)
+const ApiPublicCommunityPostsIdRoute =
+  ApiPublicCommunityPostsIdRouteImport.update({
+    id: '/posts/$id',
+    path: '/posts/$id',
+    getParentRoute: () => ApiPublicCommunityRoute,
+  } as any)
 const ApiPublicLessonsIdProgressRoute =
   ApiPublicLessonsIdProgressRouteImport.update({
     id: '/api/public/lessons/$id/progress',
@@ -125,6 +198,12 @@ const ApiPublicResourcesIdLinkRoute =
     path: '/api/public/resources/$id/link',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicCommunityPostsIdCommentsRoute =
+  ApiPublicCommunityPostsIdCommentsRouteImport.update({
+    id: '/comments',
+    path: '/comments',
+    getParentRoute: () => ApiPublicCommunityPostsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -136,15 +215,27 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
+  '/api/public/community': typeof ApiPublicCommunityRouteWithChildren
   '/api/public/course': typeof ApiPublicCourseRoute
   '/api/public/gallery': typeof ApiPublicGalleryRoute
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/training': typeof ApiPublicTrainingRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/admin/enrollments': typeof ApiPublicAdminEnrollmentsRoute
+  '/api/public/admin/overview': typeof ApiPublicAdminOverviewRoute
+  '/api/public/community/blocks': typeof ApiPublicCommunityBlocksRouteWithChildren
+  '/api/public/community/reports': typeof ApiPublicCommunityReportsRoute
+  '/api/public/admin/courses/$id': typeof ApiPublicAdminCoursesIdRoute
+  '/api/public/admin/lessons/$id': typeof ApiPublicAdminLessonsIdRoute
+  '/api/public/admin/reports/$id': typeof ApiPublicAdminReportsIdRoute
+  '/api/public/community/blocks/$userId': typeof ApiPublicCommunityBlocksUserIdRoute
+  '/api/public/community/comments/$id': typeof ApiPublicCommunityCommentsIdRoute
+  '/api/public/community/posts/$id': typeof ApiPublicCommunityPostsIdRouteWithChildren
   '/api/public/lessons/$id/progress': typeof ApiPublicLessonsIdProgressRoute
   '/api/public/lessons/$id/video': typeof ApiPublicLessonsIdVideoRoute
   '/api/public/resources/$id/link': typeof ApiPublicResourcesIdLinkRoute
+  '/api/public/community/posts/$id/comments': typeof ApiPublicCommunityPostsIdCommentsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -156,15 +247,27 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
+  '/api/public/community': typeof ApiPublicCommunityRouteWithChildren
   '/api/public/course': typeof ApiPublicCourseRoute
   '/api/public/gallery': typeof ApiPublicGalleryRoute
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/training': typeof ApiPublicTrainingRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/admin/enrollments': typeof ApiPublicAdminEnrollmentsRoute
+  '/api/public/admin/overview': typeof ApiPublicAdminOverviewRoute
+  '/api/public/community/blocks': typeof ApiPublicCommunityBlocksRouteWithChildren
+  '/api/public/community/reports': typeof ApiPublicCommunityReportsRoute
+  '/api/public/admin/courses/$id': typeof ApiPublicAdminCoursesIdRoute
+  '/api/public/admin/lessons/$id': typeof ApiPublicAdminLessonsIdRoute
+  '/api/public/admin/reports/$id': typeof ApiPublicAdminReportsIdRoute
+  '/api/public/community/blocks/$userId': typeof ApiPublicCommunityBlocksUserIdRoute
+  '/api/public/community/comments/$id': typeof ApiPublicCommunityCommentsIdRoute
+  '/api/public/community/posts/$id': typeof ApiPublicCommunityPostsIdRouteWithChildren
   '/api/public/lessons/$id/progress': typeof ApiPublicLessonsIdProgressRoute
   '/api/public/lessons/$id/video': typeof ApiPublicLessonsIdVideoRoute
   '/api/public/resources/$id/link': typeof ApiPublicResourcesIdLinkRoute
+  '/api/public/community/posts/$id/comments': typeof ApiPublicCommunityPostsIdCommentsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -178,15 +281,27 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/aluno': typeof AuthenticatedAlunoRoute
   '/api/ambient-audio': typeof ApiAmbientAudioRoute
+  '/api/public/community': typeof ApiPublicCommunityRouteWithChildren
   '/api/public/course': typeof ApiPublicCourseRoute
   '/api/public/gallery': typeof ApiPublicGalleryRoute
   '/api/public/links': typeof ApiPublicLinksRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/training': typeof ApiPublicTrainingRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/admin/enrollments': typeof ApiPublicAdminEnrollmentsRoute
+  '/api/public/admin/overview': typeof ApiPublicAdminOverviewRoute
+  '/api/public/community/blocks': typeof ApiPublicCommunityBlocksRouteWithChildren
+  '/api/public/community/reports': typeof ApiPublicCommunityReportsRoute
+  '/api/public/admin/courses/$id': typeof ApiPublicAdminCoursesIdRoute
+  '/api/public/admin/lessons/$id': typeof ApiPublicAdminLessonsIdRoute
+  '/api/public/admin/reports/$id': typeof ApiPublicAdminReportsIdRoute
+  '/api/public/community/blocks/$userId': typeof ApiPublicCommunityBlocksUserIdRoute
+  '/api/public/community/comments/$id': typeof ApiPublicCommunityCommentsIdRoute
+  '/api/public/community/posts/$id': typeof ApiPublicCommunityPostsIdRouteWithChildren
   '/api/public/lessons/$id/progress': typeof ApiPublicLessonsIdProgressRoute
   '/api/public/lessons/$id/video': typeof ApiPublicLessonsIdVideoRoute
   '/api/public/resources/$id/link': typeof ApiPublicResourcesIdLinkRoute
+  '/api/public/community/posts/$id/comments': typeof ApiPublicCommunityPostsIdCommentsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -200,15 +315,27 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aluno'
     | '/api/ambient-audio'
+    | '/api/public/community'
     | '/api/public/course'
     | '/api/public/gallery'
     | '/api/public/links'
     | '/api/public/me'
     | '/api/public/training'
     | '/api/public/version'
+    | '/api/public/admin/enrollments'
+    | '/api/public/admin/overview'
+    | '/api/public/community/blocks'
+    | '/api/public/community/reports'
+    | '/api/public/admin/courses/$id'
+    | '/api/public/admin/lessons/$id'
+    | '/api/public/admin/reports/$id'
+    | '/api/public/community/blocks/$userId'
+    | '/api/public/community/comments/$id'
+    | '/api/public/community/posts/$id'
     | '/api/public/lessons/$id/progress'
     | '/api/public/lessons/$id/video'
     | '/api/public/resources/$id/link'
+    | '/api/public/community/posts/$id/comments'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -220,15 +347,27 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aluno'
     | '/api/ambient-audio'
+    | '/api/public/community'
     | '/api/public/course'
     | '/api/public/gallery'
     | '/api/public/links'
     | '/api/public/me'
     | '/api/public/training'
     | '/api/public/version'
+    | '/api/public/admin/enrollments'
+    | '/api/public/admin/overview'
+    | '/api/public/community/blocks'
+    | '/api/public/community/reports'
+    | '/api/public/admin/courses/$id'
+    | '/api/public/admin/lessons/$id'
+    | '/api/public/admin/reports/$id'
+    | '/api/public/community/blocks/$userId'
+    | '/api/public/community/comments/$id'
+    | '/api/public/community/posts/$id'
     | '/api/public/lessons/$id/progress'
     | '/api/public/lessons/$id/video'
     | '/api/public/resources/$id/link'
+    | '/api/public/community/posts/$id/comments'
   id:
     | '__root__'
     | '/'
@@ -241,15 +380,27 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/aluno'
     | '/api/ambient-audio'
+    | '/api/public/community'
     | '/api/public/course'
     | '/api/public/gallery'
     | '/api/public/links'
     | '/api/public/me'
     | '/api/public/training'
     | '/api/public/version'
+    | '/api/public/admin/enrollments'
+    | '/api/public/admin/overview'
+    | '/api/public/community/blocks'
+    | '/api/public/community/reports'
+    | '/api/public/admin/courses/$id'
+    | '/api/public/admin/lessons/$id'
+    | '/api/public/admin/reports/$id'
+    | '/api/public/community/blocks/$userId'
+    | '/api/public/community/comments/$id'
+    | '/api/public/community/posts/$id'
     | '/api/public/lessons/$id/progress'
     | '/api/public/lessons/$id/video'
     | '/api/public/resources/$id/link'
+    | '/api/public/community/posts/$id/comments'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -261,12 +412,18 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   TreinamentoRoute: typeof TreinamentoRoute
   ApiAmbientAudioRoute: typeof ApiAmbientAudioRoute
+  ApiPublicCommunityRoute: typeof ApiPublicCommunityRouteWithChildren
   ApiPublicCourseRoute: typeof ApiPublicCourseRoute
   ApiPublicGalleryRoute: typeof ApiPublicGalleryRoute
   ApiPublicLinksRoute: typeof ApiPublicLinksRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicTrainingRoute: typeof ApiPublicTrainingRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicAdminEnrollmentsRoute: typeof ApiPublicAdminEnrollmentsRoute
+  ApiPublicAdminOverviewRoute: typeof ApiPublicAdminOverviewRoute
+  ApiPublicAdminCoursesIdRoute: typeof ApiPublicAdminCoursesIdRoute
+  ApiPublicAdminLessonsIdRoute: typeof ApiPublicAdminLessonsIdRoute
+  ApiPublicAdminReportsIdRoute: typeof ApiPublicAdminReportsIdRoute
   ApiPublicLessonsIdProgressRoute: typeof ApiPublicLessonsIdProgressRoute
   ApiPublicLessonsIdVideoRoute: typeof ApiPublicLessonsIdVideoRoute
   ApiPublicResourcesIdLinkRoute: typeof ApiPublicResourcesIdLinkRoute
@@ -344,6 +501,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAmbientAudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/community': {
+      id: '/api/public/community'
+      path: '/api/public/community'
+      fullPath: '/api/public/community'
+      preLoaderRoute: typeof ApiPublicCommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/course': {
       id: '/api/public/course'
       path: '/api/public/course'
@@ -386,6 +550,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admin/enrollments': {
+      id: '/api/public/admin/enrollments'
+      path: '/api/public/admin/enrollments'
+      fullPath: '/api/public/admin/enrollments'
+      preLoaderRoute: typeof ApiPublicAdminEnrollmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/overview': {
+      id: '/api/public/admin/overview'
+      path: '/api/public/admin/overview'
+      fullPath: '/api/public/admin/overview'
+      preLoaderRoute: typeof ApiPublicAdminOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/community/blocks': {
+      id: '/api/public/community/blocks'
+      path: '/blocks'
+      fullPath: '/api/public/community/blocks'
+      preLoaderRoute: typeof ApiPublicCommunityBlocksRouteImport
+      parentRoute: typeof ApiPublicCommunityRoute
+    }
+    '/api/public/community/reports': {
+      id: '/api/public/community/reports'
+      path: '/reports'
+      fullPath: '/api/public/community/reports'
+      preLoaderRoute: typeof ApiPublicCommunityReportsRouteImport
+      parentRoute: typeof ApiPublicCommunityRoute
+    }
+    '/api/public/admin/courses/$id': {
+      id: '/api/public/admin/courses/$id'
+      path: '/api/public/admin/courses/$id'
+      fullPath: '/api/public/admin/courses/$id'
+      preLoaderRoute: typeof ApiPublicAdminCoursesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/lessons/$id': {
+      id: '/api/public/admin/lessons/$id'
+      path: '/api/public/admin/lessons/$id'
+      fullPath: '/api/public/admin/lessons/$id'
+      preLoaderRoute: typeof ApiPublicAdminLessonsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/admin/reports/$id': {
+      id: '/api/public/admin/reports/$id'
+      path: '/api/public/admin/reports/$id'
+      fullPath: '/api/public/admin/reports/$id'
+      preLoaderRoute: typeof ApiPublicAdminReportsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/community/blocks/$userId': {
+      id: '/api/public/community/blocks/$userId'
+      path: '/$userId'
+      fullPath: '/api/public/community/blocks/$userId'
+      preLoaderRoute: typeof ApiPublicCommunityBlocksUserIdRouteImport
+      parentRoute: typeof ApiPublicCommunityBlocksRoute
+    }
+    '/api/public/community/comments/$id': {
+      id: '/api/public/community/comments/$id'
+      path: '/comments/$id'
+      fullPath: '/api/public/community/comments/$id'
+      preLoaderRoute: typeof ApiPublicCommunityCommentsIdRouteImport
+      parentRoute: typeof ApiPublicCommunityRoute
+    }
+    '/api/public/community/posts/$id': {
+      id: '/api/public/community/posts/$id'
+      path: '/posts/$id'
+      fullPath: '/api/public/community/posts/$id'
+      preLoaderRoute: typeof ApiPublicCommunityPostsIdRouteImport
+      parentRoute: typeof ApiPublicCommunityRoute
+    }
     '/api/public/lessons/$id/progress': {
       id: '/api/public/lessons/$id/progress'
       path: '/api/public/lessons/$id/progress'
@@ -407,6 +641,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicResourcesIdLinkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/community/posts/$id/comments': {
+      id: '/api/public/community/posts/$id/comments'
+      path: '/comments'
+      fullPath: '/api/public/community/posts/$id/comments'
+      preLoaderRoute: typeof ApiPublicCommunityPostsIdCommentsRouteImport
+      parentRoute: typeof ApiPublicCommunityPostsIdRoute
+    }
   }
 }
 
@@ -423,6 +664,52 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ApiPublicCommunityBlocksRouteChildren {
+  ApiPublicCommunityBlocksUserIdRoute: typeof ApiPublicCommunityBlocksUserIdRoute
+}
+
+const ApiPublicCommunityBlocksRouteChildren: ApiPublicCommunityBlocksRouteChildren =
+  {
+    ApiPublicCommunityBlocksUserIdRoute: ApiPublicCommunityBlocksUserIdRoute,
+  }
+
+const ApiPublicCommunityBlocksRouteWithChildren =
+  ApiPublicCommunityBlocksRoute._addFileChildren(
+    ApiPublicCommunityBlocksRouteChildren,
+  )
+
+interface ApiPublicCommunityPostsIdRouteChildren {
+  ApiPublicCommunityPostsIdCommentsRoute: typeof ApiPublicCommunityPostsIdCommentsRoute
+}
+
+const ApiPublicCommunityPostsIdRouteChildren: ApiPublicCommunityPostsIdRouteChildren =
+  {
+    ApiPublicCommunityPostsIdCommentsRoute:
+      ApiPublicCommunityPostsIdCommentsRoute,
+  }
+
+const ApiPublicCommunityPostsIdRouteWithChildren =
+  ApiPublicCommunityPostsIdRoute._addFileChildren(
+    ApiPublicCommunityPostsIdRouteChildren,
+  )
+
+interface ApiPublicCommunityRouteChildren {
+  ApiPublicCommunityBlocksRoute: typeof ApiPublicCommunityBlocksRouteWithChildren
+  ApiPublicCommunityReportsRoute: typeof ApiPublicCommunityReportsRoute
+  ApiPublicCommunityCommentsIdRoute: typeof ApiPublicCommunityCommentsIdRoute
+  ApiPublicCommunityPostsIdRoute: typeof ApiPublicCommunityPostsIdRouteWithChildren
+}
+
+const ApiPublicCommunityRouteChildren: ApiPublicCommunityRouteChildren = {
+  ApiPublicCommunityBlocksRoute: ApiPublicCommunityBlocksRouteWithChildren,
+  ApiPublicCommunityReportsRoute: ApiPublicCommunityReportsRoute,
+  ApiPublicCommunityCommentsIdRoute: ApiPublicCommunityCommentsIdRoute,
+  ApiPublicCommunityPostsIdRoute: ApiPublicCommunityPostsIdRouteWithChildren,
+}
+
+const ApiPublicCommunityRouteWithChildren =
+  ApiPublicCommunityRoute._addFileChildren(ApiPublicCommunityRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -432,12 +719,18 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   TreinamentoRoute: TreinamentoRoute,
   ApiAmbientAudioRoute: ApiAmbientAudioRoute,
+  ApiPublicCommunityRoute: ApiPublicCommunityRouteWithChildren,
   ApiPublicCourseRoute: ApiPublicCourseRoute,
   ApiPublicGalleryRoute: ApiPublicGalleryRoute,
   ApiPublicLinksRoute: ApiPublicLinksRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicTrainingRoute: ApiPublicTrainingRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicAdminEnrollmentsRoute: ApiPublicAdminEnrollmentsRoute,
+  ApiPublicAdminOverviewRoute: ApiPublicAdminOverviewRoute,
+  ApiPublicAdminCoursesIdRoute: ApiPublicAdminCoursesIdRoute,
+  ApiPublicAdminLessonsIdRoute: ApiPublicAdminLessonsIdRoute,
+  ApiPublicAdminReportsIdRoute: ApiPublicAdminReportsIdRoute,
   ApiPublicLessonsIdProgressRoute: ApiPublicLessonsIdProgressRoute,
   ApiPublicLessonsIdVideoRoute: ApiPublicLessonsIdVideoRoute,
   ApiPublicResourcesIdLinkRoute: ApiPublicResourcesIdLinkRoute,
